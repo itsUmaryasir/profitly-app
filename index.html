@@ -2,18 +2,26 @@
 <!DOCTYPE html>
 <html>
 <head>
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#0f172a">
   <title>Profitly</title>
-  <link rel="manifest" href="manifest.json">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" href="./icon.svg" type="image/svg+xml">
 </head>
 <body style="margin:0;background:#0f172a">
-
   <iframe
     src="https://script.google.com/macros/s/AKfycbx9hc7Mdu4QjQcPwwTApLuR4UixoL9udY8IlAzWK38_--cY2mUCA3ufzqr2KuzB4lSS/exec"
     style="width:100%;height:100vh;border:0"
-    allow="clipboard-write"
-  ></iframe>
+    allow="clipboard-write">
+  </iframe>
 
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js");
+      });
+    }
+  </script>
 </body>
 </html>
